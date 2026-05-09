@@ -68,9 +68,7 @@ async def run_compiler_agent(
         total_cost_usd=ledger.total_cost_usd if ledger else 0.0,
         total_input_tokens=sum(ledger.input_tokens.values()) if ledger else 0,
         total_output_tokens=sum(ledger.output_tokens.values()) if ledger else 0,
-        model_usage=(
-            {**ledger.input_tokens, **ledger.output_tokens} if ledger else {}
-        ),
+        model_usage=({**ledger.input_tokens, **ledger.output_tokens} if ledger else {}),
     )
 
     plan = BusinessPlan(

@@ -87,3 +87,9 @@ temp/
 # Docker volumes
 # =========================
 postgres_data/
+
+# =========================
+# Local helper scripts (not for commit)
+# =========================
+_run_tests.bat
+plan.html

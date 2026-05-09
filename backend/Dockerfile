@@ -20,7 +20,6 @@ WORKDIR /app
 
 # Install deps first for better caching
 COPY pyproject.toml ./
-COPY README.md ../README.md
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -e ".[dev]"
 

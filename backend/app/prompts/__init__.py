@@ -16,10 +16,10 @@ from app.prompts.agent_prompts import (
 )
 
 __all__ = [
-    "INTAKE_SYSTEM",
-    "MARKET_SYSTEM",
-    "FINANCE_SYSTEM",
-    "MARKETING_SYSTEM",
-    "RISK_SYSTEM",
     "COMPILER_SYSTEM",
+    "FINANCE_SYSTEM",
+    "INTAKE_SYSTEM",
+    "MARKETING_SYSTEM",
+    "MARKET_SYSTEM",
+    "RISK_SYSTEM",
 ]

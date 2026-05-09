@@ -112,11 +112,7 @@ async def send_chat(
     state = await step_intake_turn(state, payload.message)
     await store.save(state)
 
-    reply = (
-        state.conversation[-1].content
-        if state.conversation
-        else "…"
-    )
+    reply = state.conversation[-1].content if state.conversation else "…"
     return ChatResponse(
         session_id=session_id,
         reply=reply,

@@ -6,8 +6,7 @@ build-backend = "hatchling.build"
 name = "planmate-ai-backend"
 version = "0.1.0"
 description = "Multi-agent AI business plan generator for Indonesian UMKM"
-readme = "../README.md"
-license = { file = "../LICENSE" }
+license = { text = "MIT" }
 requires-python = ">=3.11"
 authors = [{ name = "Adhitya Naufal" }]
 keywords = ["ai-agent", "langgraph", "anthropic", "fastapi", "umkm", "business-plan"]

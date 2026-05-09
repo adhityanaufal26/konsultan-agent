@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import AsyncIterator
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -50,7 +50,7 @@ def create_app() -> FastAPI:
 
     # Routers (registered in Phase 3)
     try:
-        from app.api.routes import health, sessions, plans
+        from app.api.routes import health, plans, sessions
 
         app.include_router(health.router, tags=["health"])
         app.include_router(sessions.router, prefix="/api", tags=["sessions"])

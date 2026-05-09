@@ -48,7 +48,7 @@ async def web_search(query: str, max_results: int = 5) -> list[SearchResult]:
             search_depth="advanced",
             include_answer=False,
         )
-    except Exception as exc:  # noqa: BLE001 — external API, log and degrade
+    except Exception as exc:
         log.warning("tool.web_search.failed", query=query[:80], error=str(exc)[:200])
         return []
 
@@ -69,8 +69,9 @@ async def web_search(query: str, max_results: int = 5) -> list[SearchResult]:
 def format_results_for_prompt(results: list[SearchResult]) -> str:
     """Render search results as a compact context block for the LLM."""
     if not results:
-        return "(Tidak ada hasil pencarian — pakai analogi/asumsi dan deklarasikan secara eksplisit.)"
+        return (
+            "(Tidak ada hasil pencarian — pakai analogi/asumsi dan deklarasikan secara eksplisit.)"
+        )
     return "\n\n".join(
-        f"[{i + 1}] {r.title}\nURL: {r.url}\n{r.snippet[:500]}"
-        for i, r in enumerate(results)
+        f"[{i + 1}] {r.title}\nURL: {r.url}\n{r.snippet[:500]}" for i, r in enumerate(results)
     )

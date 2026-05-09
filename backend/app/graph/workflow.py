@@ -78,9 +78,8 @@ async def step_intake_turn(state: PlanState, user_message: str) -> PlanState:
         if not intake_data.ready:
             intake_data.ready = True
             intake_data.notes = (
-                (intake_data.notes or "")
-                + f"\n[system] Auto-ready setelah {MAX_TURNS} turn."
-            )
+                intake_data.notes or ""
+            ) + f"\n[system] Auto-ready setelah {MAX_TURNS} turn."
         log.info("intake.complete", turns=state.intake_turn_count)
         return state
 
