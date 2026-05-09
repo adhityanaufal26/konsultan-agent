@@ -1,0 +1,121 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "planmate-ai-backend"
+version = "0.1.0"
+description = "Multi-agent AI business plan generator for Indonesian UMKM"
+readme = "../README.md"
+license = { file = "../LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Adhitya Naufal" }]
+keywords = ["ai-agent", "langgraph", "anthropic", "fastapi", "umkm", "business-plan"]
+
+dependencies = [
+    # Web framework
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "websockets>=13.0",
+    "python-multipart>=0.0.12",
+
+    # Validation & settings
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+
+    # LLM & agents
+    "anthropic>=0.39.0",
+    "langgraph>=0.2.50",
+    "langgraph-checkpoint-postgres>=2.0.0",
+    "langchain-core>=0.3.0",
+    "langchain-anthropic>=0.3.0",
+    "langsmith>=0.1.140",
+    "tenacity>=9.0.0",
+
+    # Tools
+    "tavily-python>=0.5.0",
+    "httpx>=0.27.0",
+
+    # Database
+    "sqlalchemy[asyncio]>=2.0.35",
+    "asyncpg>=0.30.0",
+    "alembic>=1.13.0",
+    "pgvector>=0.3.5",
+
+    # Security
+    "cryptography>=43.0.0",
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+
+    # PDF generation
+    "weasyprint>=62.0",
+    "jinja2>=3.1.4",
+    "markdown>=3.7",
+
+    # Utilities
+    "structlog>=24.4.0",
+    "python-dotenv>=1.0.1",
+    "tiktoken>=0.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "pytest-mock>=3.14.0",
+    "httpx>=0.27.0",
+    "respx>=0.21.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+    "types-passlib",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",      # pycodestyle + pyflakes
+    "I",                # isort
+    "B",                # bugbear
+    "UP",               # pyupgrade
+    "C4",               # comprehensions
+    "SIM",              # simplify
+    "RUF",              # ruff-specific
+]
+ignore = [
+    "E501",             # line too long (formatter handles it)
+    "B008",             # function call in default arg (FastAPI pattern)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+disallow_untyped_defs = false
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--tb=short",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests that hit real external APIs (need keys)",
+]
