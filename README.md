@@ -2,7 +2,8 @@
 
 > **Multi-agent AI konsultan bisnis untuk UMKM Indonesia.** Dari ide jadi business plan lengkap dalam ~5 menit.
 
-[![CI](https://github.com/adhityanaufal26/bot-manage-money/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/adhityanaufal26/bot-manage-money/actions)
+[![Backend CI](https://github.com/adhityanaufal26/konsultan-agent/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/adhityanaufal26/konsultan-agent/actions/workflows/backend-ci.yml)
+[![Frontend CI](https://github.com/adhityanaufal26/konsultan-agent/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/adhityanaufal26/konsultan-agent/actions/workflows/frontend-ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14-black.svg)](https://nextjs.org/)
@@ -77,8 +78,8 @@ Jutaan calon entrepreneur di Indonesia punya ide bisnis tapi bingung mulai dari 
 
 ### 1. Clone & setup env
 ```bash
-git clone https://github.com/adhityanaufal26/bot-manage-money.git planmate-ai
-cd planmate-ai
+git clone https://github.com/adhityanaufal26/konsultan-agent.git
+cd konsultan-agent
 cp .env.example .env
 # Isi ANTHROPIC_API_KEY dan TAVILY_API_KEY di .env
 ```

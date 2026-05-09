@@ -28,7 +28,7 @@ export default function LandingPage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="https://github.com/adhityanaufal26/bot-manage-money"
+              href="https://github.com/adhityanaufal26/konsultan-agent"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-12 items-center justify-center rounded-lg border border-border bg-background px-8 text-base font-semibold transition hover:bg-secondary"
@@ -124,7 +124,7 @@ export default function LandingPage() {
               Docs
             </Link>
             <Link
-              href="https://github.com/adhityanaufal26/bot-manage-money"
+              href="https://github.com/adhityanaufal26/konsultan-agent"
               className="hover:text-foreground"
             >
               GitHub

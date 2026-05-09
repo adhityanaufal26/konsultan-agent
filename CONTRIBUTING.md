@@ -48,4 +48,4 @@ Be kind. Be constructive. No harassment, discrimination, or personal attacks.
 
 ## Questions?
 
-Buka [GitHub Discussions](https://github.com/adhityanaufal26/bot-manage-money/discussions) atau issue.
+Buka [GitHub Discussions](https://github.com/adhityanaufal26/konsultan-agent/discussions) atau issue.
